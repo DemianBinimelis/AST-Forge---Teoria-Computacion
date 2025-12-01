@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>AST-Forge — Generador de Casos</title>
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body { background: #f8f9fa; }
+        textarea { font-family: monospace; }
+        .container { margin-top: 30px; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2 class="mb-4">AST-Forge — Generador de Casos</h2>
+
+    <form action="/generate" method="POST" enctype="multipart/form-data">
+
+        <!-- Gramática -->
+        <div class="form-group">
+            <label><b>Gramática (texto)</b></label>
+            <textarea class="form-control" name="grammar_text" rows="6">{{ example_grammar }}</textarea>
+            <small class="form-text text-muted">
+                Si subes un archivo .txt, tendrá prioridad sobre este cuadro.
+            </small>
+        </div>
+
+        <!-- Archivo TXT -->
+        <div class="form-group">
+            <label><b>Cargar gramática desde archivo .txt (opcional)</b></label>
+            <input type="file" class="form-control-file"
+                   name="grammar_file_upload" accept=".txt">
+        </div>
+
+        <!-- Símbolo inicial -->
+        <div class="form-group">
+            <label><b>Símbolo inicial</b></label>
+            <input type="text" class="form-control"
+                   name="start_symbol" placeholder="E">
+        </div>
+
+        <!-- Parámetros -->
+        <div class="form-row">
+            <div class="form-group col-md-3">
+                <label><b>Cantidad de casos</b></label>
+                <input type="number" class="form-control" name="n_cases" value="20">
+            </div>
+
+            <div class="form-group col-md-3">
+                <label><b>Profundidad máxima</b></label>
+                <input type="number" class="form-control" name="max_depth" value="6">
+            </div>
+
+            <div class="form-group col-md-3">
+                <label><b>Longitud máxima</b></label>
+                <input type="number" class="form-control" name="max_len" value="40">
+            </div>
+
+            <!-- Selector de estrategia -->
+            <div class="form-group col-md-3">
+                <label><b>Estrategia</b></label>
+                <select class="form-control" name="strategy">
+                    <option value="balanced">Balanceada</option>
+                    <option value="random">Aleatoria</option>
+                    <option value="toward_terminal">Hacia terminales</option>
+                    <option value="adaptativa" selected>Adaptativa (recomendada)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox"
+                   name="include_invalid" checked>
+            <label class="form-check-label">Incluir inválidos</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox"
+                   name="include_extreme" checked>
+            <label class="form-check-label">Incluir extremos</label>
+        </div>
+
+        <!-- Botones -->
+        <button class="btn btn-primary">Generar</button>
+        <button type="reset" class="btn btn-secondary ml-2">Limpiar</button>
+    </form>
+
+    <hr>
+
+    <p class="text-muted">
+        AST-Forge: sistema generador de expresiones válidas, inválidas y extremas
+        basado en gramáticas libres de contexto, con motor AST, mutaciones inteligentes
+        y análisis estadístico completo.
+    </p>
+
+</div>
+</body>
+</html>

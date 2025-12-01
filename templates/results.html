@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados — AST-Forge</title>
+
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body { background: #f2f4f6; }
+
+        .container {
+            margin-top: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 8px;
+            border-radius: 6px;
+            margin: 0;
+            white-space: pre-wrap;     /* SOLUCIONA el desbordamiento */
+            word-wrap: break-word;     /* SOLUCIONA rompimiento lateral */
+            font-size: 0.9rem;
+        }
+
+        table {
+            background: white;
+            border-radius: 8px;
+        }
+
+        th, td {
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 class="mb-4">Resultados de Generación</h2>
+
+    <!-- =======================
+         ESTADÍSTICAS
+         ======================= -->
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            Estadísticas Generales
+        </div>
+        <div class="card-body">
+            <p><b>Total de casos:</b> {{ stats.total }}</p>
+
+            <p>
+                <b>Válidos:</b> {{ stats.validos }} |
+                <b>Inválidos:</b> {{ stats.invalidos }} |
+                <b>Extremos:</b> {{ stats.extremos }}
+            </p>
+
+            <hr>
+
+            <h6><b>Longitudes (tokens)</b></h6>
+            <p>
+                Mínimo: {{ stats.len_min }} |
+                Máximo: {{ stats.len_max }} |
+                Promedio: {{ stats.len_avg }}
+            </p>
+
+            <h6><b>Profundidad del árbol</b></h6>
+            <p>
+                Mínima: {{ stats.depth_min }} |
+                Máxima: {{ stats.depth_max }} |
+                Promedio: {{ stats.depth_avg }}
+            </p>
+        </div>
+    </div>
+
+    <!-- =======================
+         RANKING
+         ======================= -->
+    <div class="card">
+        <div class="card-header bg-success text-white">
+            Ranking de Casos Interesantes
+        </div>
+        <div class="card-body">
+
+            {% if ranking.mas_largo %}
+                <h6><b>Caso válido más largo</b></h6>
+                <pre>{{ ranking.mas_largo.cadena }}</pre>
+                <p>Longitud: {{ ranking.mas_largo.longitud }}</p>
+                <br>
+            {% endif %}
+
+            {% if ranking.mas_profundo %}
+                <h6><b>Caso válido con mayor profundidad</b></h6>
+                <pre>{{ ranking.mas_profundo.cadena }}</pre>
+                <p>Profundidad: {{ ranking.mas_profundo.profundidad_arbol }}</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- =======================
+         TABLA DE CASOS
+         ======================= -->
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            Casos Generados
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+
+                <table class="table table-sm table-bordered mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width: 40px;">ID</th>
+                            <th style="width: 45%;">Cadena</th>
+                            <th style="width: 100px;">Categoría</th>
+                            <th style="width: 90px;">Longitud</th>
+                            <th style="width: 90px;">Prof.</th>
+                            <th>Mutaciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for r in results %}
+                        <tr>
+                            <td>{{ r.id }}</td>
+                            <td><pre>{{ r.cadena }}</pre></td>
+                            <td>{{ r.categoria }}</td>
+                            <td>{{ r.longitud }}</td>
+                            <td>{{ r.profundidad_arbol }}</td>
+                            <td>{{ r.mutaciones_aplicadas }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================= -->
+
+    <p class="text-muted mt-3">Tiempo total: {{ total_time_ms }} ms</p>
+
+    <a href="/" class="btn btn-secondary">Volver</a>
+
+</div>
+
+</body>
+</html>

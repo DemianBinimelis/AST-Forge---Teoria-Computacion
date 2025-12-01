@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>AST-Forge — Generador de Casos (Demo)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; background:#fafafa; color:#222; }
+      .container { max-width:900px; margin:0 auto; background:white; padding:18px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+      textarea { width:100%; min-height:160px; font-family: monospace; }
+      input[type=text], input[type=number] { width:100%; padding:8px; margin:6px 0; box-sizing:border-box; }
+      label { font-weight:600; display:block; margin-top:10px; }
+      .btn { display:inline-block; padding:8px 12px; margin:6px 4px; text-decoration:none; background:#1976d2; color:white; border-radius:4px; }
+      table { width:100%; border-collapse:collapse; margin-top:10px; }
+      th,td { border:1px solid #ddd; padding:6px; text-align:left; }
+      .muted { color:#666; font-size:90%; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>AST-Forge (Demo) — Generador de Casos</h1>
+      {% block content %}{% endblock %}
+      <hr>
+      <p class="muted">Demo educativo: este servidor usa un parser/derivador ligero. Más adelante reemplazaremos el motor por uno robusto con AST y clasificación exacta.</p>
+    </div>
+  </body>
+</html>
